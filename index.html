@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Calculator Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="glass-container">
+        <header>
+            <h1>Grade Calculator Pro</h1>
+            <p>Enter your subject marks to calculate your final grade.</p>
+        </header>
+
+        <form id="grade-form">
+            <div id="subjects-container">
+                <!-- Subject inputs will be added here dynamically -->
+            </div>
+
+            <div class="actions">
+                <button type="button" id="add-subject-btn" class="btn secondary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg>
+                    Add Subject
+                </button>
+            </div>
+
+            <div class="divider"></div>
+
+            <button type="submit" id="calculate-btn" class="btn primary">
+                Calculate Results
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+            </button>
+        </form>
+
+        <section id="results-section" class="results-hidden">
+            <h2>Your Results</h2>
+            <div class="results-grid">
+                <div class="result-card">
+                    <span class="result-label">Total Marks</span>
+                    <span class="result-value" id="res-total">0</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-label">Average</span>
+                    <span class="result-value" id="res-average">0%</span>
+                </div>
+                <div class="result-card highlight">
+                    <span class="result-label">Final Grade</span>
+                    <span class="result-value grade" id="res-grade">-</span>
+                </div>
+            </div>
+            <div style="display: flex; gap: 1rem; margin-top: 1rem; width: 100%;">
+                <button class="btn secondary" id="reset-btn" style="flex: 1;">Calculate Again</button>
+                <button class="btn primary" id="make-report-btn" style="flex: 1;">Make Report Card</button>
+            </div>
+        </section>
+
+        <!-- Student Details Section -->
+        <section id="student-details-section" class="results-hidden" style="display: none;">
+            <h2>Student Details</h2>
+            <form id="student-details-form" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div class="input-group">
+                    <label for="student-name">Student Name</label>
+                    <input type="text" id="student-name" placeholder="John Doe" required>
+                </div>
+                <div class="input-group">
+                    <label for="student-roll">Roll Number</label>
+                    <input type="text" id="student-roll" placeholder="E.g. 101" required>
+                </div>
+                <div class="input-group">
+                    <label for="student-class">Class / Standard</label>
+                    <input type="text" id="student-class" placeholder="10th Grade" required>
+                </div>
+                <div class="input-group">
+                    <label for="institute-name">Institute Name</label>
+                    <input type="text" id="institute-name" placeholder="Springfield High School" required>
+                </div>
+
+                <div class="actions" style="justify-content: space-between; gap: 1rem;">
+                    <button type="button" id="back-to-results-btn" class="btn secondary" style="flex: 1;">Back</button>
+                    <button type="submit" id="generate-report-btn" class="btn primary" style="flex: 2;">Generate
+                        Report</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Report Card Section -->
+        <section id="report-card-section" class="results-hidden" style="display: none;">
+            <div id="report-card-content" class="report-card-wrapper">
+                <div class="rc-header">
+                    <div class="rc-logo-placeholder"></div>
+                    <div class="rc-header-text">
+                        <h2 id="rc-institute">Institute Name</h2>
+                        <h3>Official Academic Report</h3>
+                    </div>
+                </div>
+                <hr class="rc-divider">
+                <div class="rc-details">
+                    <p><strong>Name:</strong> <span id="rc-name"></span></p>
+                    <p><strong>Roll No:</strong> <span id="rc-roll"></span></p>
+                    <p><strong>Class:</strong> <span id="rc-class"></span></p>
+                </div>
+                <div class="rc-table-container">
+                    <table class="rc-table">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Max Marks</th>
+                                <th>Marks Obtained</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rc-table-body">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th>Total</th>
+                                <th id="rc-total-max">0</th>
+                                <th id="rc-total-obtained">0</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <div class="rc-summary">
+                    <div class="rc-summary-item">
+                        <span>Percentage:</span>
+                        <strong id="rc-percentage">0%</strong>
+                    </div>
+                    <div class="rc-summary-item">
+                        <span>Overall Grade:</span>
+                        <strong id="rc-final-grade" class="rc-grade">-</strong>
+                    </div>
+                </div>
+                <div class="rc-footer">
+                    <div class="signature-line">Class Teacher</div>
+                    <div class="signature-line">Principal</div>
+                </div>
+            </div>
+
+            <div class="actions" style="justify-content: space-between; gap: 1rem; margin-top: 1.5rem;">
+                <button type="button" id="back-to-details-btn" class="btn secondary" style="flex: 1;">Edit
+                    Details</button>
+                <button type="button" id="print-btn" class="btn primary" style="flex: 2;">
+                    Print / Save PDF
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z" />
+                    </svg>
+                </button>
+            </div>
+            <button class="btn secondary" style="width: 100%; margin-top: 1rem;" id="start-over-btn">Start Over
+                Entirely</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
